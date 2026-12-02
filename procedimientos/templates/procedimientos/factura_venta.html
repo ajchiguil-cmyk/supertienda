@@ -1,0 +1,293 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Factura Venta #{{ venta.id }} - Supertienda</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 28px;
+            color: #1f2937;
+        }
+        .barra-superior {
+            max-width: 820px;
+            margin: 0 auto 16px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn-regresar {
+            background-color: #ffffff;
+            color: #1e3a8a;
+            border: 1px solid #cbd5e1;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-regresar:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+        }
+        .btn-imprimir {
+            background-color: #1e40af;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-imprimir:hover {
+            background-color: #1d4ed8;
+        }
+        .factura {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+        .encabezado {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            padding: 24px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .marca img {
+            width: 76px;
+            height: 76px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #ffffff;
+            padding: 3px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+        }
+        .marca h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 0.5px;
+        }
+        .marca p {
+            margin: 4px 0 0 0;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        .folio {
+            text-align: right;
+        }
+        .folio .numero {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .folio .fecha {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+        .cuerpo {
+            padding: 26px 28px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .tarjeta-info {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #2563eb;
+            border-radius: 6px;
+            padding: 12px 16px;
+        }
+        .tarjeta-info .etiqueta {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #64748b;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .tarjeta-info .valor {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 22px;
+        }
+        thead th {
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 11px 14px;
+            border-bottom: 2px solid #bfdbfe;
+            text-align: left;
+        }
+        tbody td {
+            padding: 11px 14px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+        .der {
+            text-align: right !important;
+        }
+        .resumen-total {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .caja-total {
+            min-width: 260px;
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .caja-total span:first-child {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+        .caja-total .monto {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1e3a8a;
+        }
+        .pie {
+            margin-top: 24px;
+            padding-top: 14px;
+            border-top: 1px dashed #cbd5e1;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .barra-superior {
+                display: none;
+            }
+            .factura {
+                box-shadow: none;
+                border: none;
+                max-width: 100%;
+            }
+            .encabezado,
+            .tarjeta-info,
+            thead th,
+            .caja-total {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="barra-superior">
+        <a class="btn-regresar" href="{% url 'admin:procedimientos_venta_changelist' %}">← Regresar a Ventas</a>
+        <button class="btn-imprimir" type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+
+    <div class="factura">
+        <div class="encabezado">
+            <div class="marca">
+                <img src="{% static 'img/Supertienda.jpg' %}" alt="Supertienda">
+                <div>
+                    <h1>SUPERTIENDA</h1>
+                    <p>Comprobante de Venta</p>
+                </div>
+            </div>
+            <div class="folio">
+                <div class="numero">Venta #{{ venta.id }}</div>
+                <div class="fecha">{{ venta.fecha_hora|date:"Y-m-d H:i" }}</div>
+            </div>
+        </div>
+
+        <div class="cuerpo">
+            <div class="info-grid">
+                <div class="tarjeta-info">
+                    <div class="etiqueta">Cliente</div>
+                    <div class="valor">{{ venta.cliente }}</div>
+                </div>
+                <div class="tarjeta-info">
+                    <div class="etiqueta">Vendedor</div>
+                    <div class="valor">{{ venta.vendedor }}</div>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th class="der">Cantidad</th>
+                        <th class="der">Precio Unitario</th>
+                        <th class="der">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for detalle in venta.detalles.all %}
+                    <tr>
+                        <td>{{ detalle.producto.nombre }}</td>
+                        <td class="der">{{ detalle.cantidad }}</td>
+                        <td class="der">Q {{ detalle.precio_actual|floatformat:2 }}</td>
+                        <td class="der">Q {{ detalle.subtotal|floatformat:2 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">Sin detalles registrados en esta venta.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="resumen-total">
+                <div class="caja-total">
+                    <span>TOTAL GENERAL</span>
+                    <span class="monto">Q {{ venta.total|floatformat:2 }}</span>
+                </div>
+            </div>
+
+            <div class="pie">
+                Gracias por su compra en Supertienda.
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Comentarios - Supertienda</title>
+</head>
+<body>
+    <h1>Comentarios positivos</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <div>
+            <label for="id_autor">Nombre:</label><br>
+            <input type="text" id="id_autor" name="autor" placeholder="Tu nombre">
+        </div>
+        <br>
+        <div>
+            <label for="id_mensaje">Comentario:</label><br>
+            <textarea id="id_mensaje" name="mensaje" rows="3" required></textarea>
+        </div>
+        <br>
+        <button type="submit">Enviar comentario</button>
+    </form>
+
+    <hr>
+
+    {% for comentario in comentarios %}
+        <div>
+            <strong>{{ comentario.autor }}</strong>
+            <p>{{ comentario.mensaje }}</p>
+            <small>{{ comentario.creado_en }}</small>
+        </div>
+        <hr>
+    {% empty %}
+        <p>Aún no hay comentarios positivos publicados.</p>
+    {% endfor %}
+</body>
+</html>
