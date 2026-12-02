@@ -1,2 +1,6 @@
-__pycache__/ 
+.env
+staticfiles/
+media/
+__pycache__/
 *.py[cod]
+.venv/
