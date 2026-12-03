@@ -6,50 +6,214 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Supertienda | Catálogo de productos</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --st-bg: #eef2f7;
+            --st-card: #ffffff;
+            --st-blue: #1849c6;
+            --st-blue-dark: #12389b;
+            --st-blue-soft: #eef3ff;
+            --st-text: #1e293b;
+            --st-muted: #64748b;
+            --st-border: #dbe3ef;
+        }
+
+        body {
+            background-color: var(--st-bg);
+            color: var(--st-text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .st-topbar {
+            background-color: var(--st-card);
+            border-bottom: 1px solid var(--st-border);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .st-brand-logo {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid var(--st-border);
+            padding: 2px;
+        }
+
+        .st-btn-primary {
+            background-color: var(--st-blue);
+            border-color: var(--st-blue);
+            color: #ffffff;
+            font-weight: 500;
+            border-radius: 8px;
+        }
+
+        .st-btn-primary:hover {
+            background-color: var(--st-blue-dark);
+            border-color: var(--st-blue-dark);
+            color: #ffffff;
+        }
+
+        .st-btn-outline {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+            color: #334155;
+            font-weight: 500;
+            border-radius: 8px;
+        }
+
+        .st-btn-outline:hover {
+            background-color: var(--st-blue-soft);
+            border-color: var(--st-blue);
+            color: var(--st-blue);
+        }
+
+        .st-shell {
+            background-color: var(--st-card);
+            border-radius: 16px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+            border: 1px solid var(--st-border);
+        }
+
+        .st-banner {
+            background: linear-gradient(90deg, #1644bd 0%, #1d56db 100%);
+            color: #ffffff;
+            padding: 22px 28px;
+        }
+
+        .st-banner-logo-box {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 8px;
+            width: 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            flex-shrink: 0;
+        }
+
+        .st-banner-logo-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .st-grid-panel {
+            background-color: #f8fafc;
+            border: 1px solid var(--st-border);
+            border-radius: 14px;
+            padding: 24px;
+            margin: 24px;
+        }
+
+        .st-product-card {
+            background-color: #ffffff;
+            border: 1px solid var(--st-border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .st-product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(24, 73, 198, 0.1);
+        }
+
+        .st-price {
+            color: var(--st-blue);
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .st-footer {
+            background-color: #ffffff;
+            border-top: 1px solid var(--st-border);
+            color: var(--st-muted);
+            margin-top: auto;
+        }
+    </style>
 </head>
 <body>
-    <header class="border-bottom py-3 mb-4">
-        <div class="container d-flex justify-content-between align-items-center">
-            <div class="d-flex align-items-center gap-2">
-                <img src="{% static 'img/Supertienda.jpg' %}" alt="Supertienda" height="36">
-                <span class="fw-bold">Supertienda</span>
-            </div>
-            <div class="d-flex gap-2">
-                <a href="{% url 'principal:comentarios' %}" class="btn btn-outline-primary btn-sm">Comentarios</a>
-                <a href="{% url 'principal:inicio' %}" class="btn btn-outline-secondary btn-sm">Regresar</a>
-            </div>
+    <header class="st-topbar py-3 mb-4">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <a href="{% url 'principal:inicio' %}" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
+                <img src="{% static 'img/Supertienda.jpg' %}" alt="Supertienda" class="st-brand-logo">
+                <span class="fw-bold fs-5">Supertienda</span>
+            </a>
+
+            <nav class="d-flex flex-wrap gap-2">
+                <a href="{% url 'principal:comentarios' %}" class="btn btn-sm st-btn-outline px-3">Comentarios</a>
+                <a href="{% url 'principal:inicio' %}" class="btn btn-sm st-btn-primary px-3">Regresar</a>
+            </nav>
         </div>
     </header>
 
     <main class="container pb-5">
-        <h1 class="h4 mb-4">Catálogo de productos</h1>
-
-        {% if productos %}
-            <div class="row g-3">
-                {% for p in productos %}
-                    <div class="col-sm-6 col-md-4 col-lg-3">
-                        <div class="card h-100">
-                            {% if p.imagen %}
-                                <img src="{{ p.imagen.url }}" class="card-img-top" alt="{{ p.nombre }}" style="height: 170px; object-fit: cover;">
-                            {% endif %}
-                            <div class="card-body d-flex flex-column justify-content-between">
-                                <div>
-                                    <h2 class="h6 card-title mb-1">{{ p.nombre }}</h2>
-                                    {% if p.marca or p.presentacion %}
-                                        <p class="card-text text-muted small mb-2">
-                                            {% if p.marca %}{{ p.marca }}{% endif %}{% if p.marca and p.presentacion %} · {% endif %}{% if p.presentacion %}{{ p.presentacion }}{% endif %}
-                                        </p>
-                                    {% endif %}
-                                </div>
-                                <p class="fw-bold mb-0">Q {{ p.precio_venta|floatformat:2 }}</p>
-                            </div>
-                        </div>
+        <div class="st-shell">
+            <div class="st-banner d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="st-banner-logo-box">
+                        <img src="{% static 'img/Supertienda.jpg' %}" alt="Logo Supertienda">
                     </div>
-                {% endfor %}
+                    <div>
+                        <h1 class="h3 fw-bold mb-1">Catálogo de productos</h1>
+                        <p class="mb-0 opacity-90">Productos activos y disponibles en Supertienda</p>
+                    </div>
+                </div>
+                <div class="text-md-end small opacity-90 flex-shrink-0">
+                    <div>Precios en Quetzales (Q)</div>
+                </div>
             </div>
-        {% else %}
-            <p>No hay productos disponibles en el catálogo.</p>
-        {% endif %}
+
+            <div class="st-grid-panel">
+                {% if productos %}
+                    <div class="row g-4">
+                        {% for p in productos %}
+                            <div class="col-sm-6 col-md-4 col-lg-3">
+                                <div class="card st-product-card h-100">
+                                    {% if p.imagen %}
+                                        <img src="{{ p.imagen.url }}" class="card-img-top" alt="{{ p.nombre }}" style="height: 170px; object-fit: cover;">
+                                    {% endif %}
+                                    <div class="card-body d-flex flex-column justify-content-between">
+                                        <div>
+                                            <h2 class="h6 card-title fw-bold mb-1">{{ p.nombre }}</h2>
+                                            {% if p.marca or p.presentacion %}
+                                                <p class="card-text text-muted small mb-2">
+                                                    {% if p.marca %}{{ p.marca }}{% endif %}{% if p.marca and p.presentacion %} · {% endif %}{% if p.presentacion %}{{ p.presentacion }}{% endif %}
+                                                </p>
+                                            {% endif %}
+                                        </div>
+                                        <p class="st-price mb-0">Q {{ p.precio_venta|floatformat:2 }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4 text-muted mb-0">
+                        No hay productos disponibles en el catálogo.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
     </main>
+
+    <footer class="st-footer py-3">
+        <div class="container d-flex flex-column justify-content-center align-items-center text-center gap-1 small">
+            <div class="d-flex align-items-center justify-content-center gap-2">
+                <img src="{% static 'img/Supertienda.jpg' %}" alt="Supertienda" style="height: 22px; width: 22px; object-fit: contain; border-radius: 4px;">
+                <span><strong>Supertienda</strong> · 2026 · Todos los derechos reservados</span>
+            </div>
+            <div>Calidad, confianza y servicio en cada compra</div>
+        </div>
+    </footer>
 </body>
 </html>
