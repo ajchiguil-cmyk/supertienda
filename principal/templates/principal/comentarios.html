@@ -3,180 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comentarios y Reseñas - Supertienda</title>
+    <title>Supertienda | Comentarios recibidos</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: #eef2f5;
-            font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            color: #212529;
-        }
-        .document-sheet {
-            max-width: 900px;
-            margin: 35px auto;
-            background: #ffffff;
-            border: 1px solid #d8dee4;
-            border-radius: 6px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-            overflow: hidden;
-        }
-        .doc-header {
-            background-color: #144d36;
-            color: #ffffff;
-            padding: 24px 32px;
-            border-bottom: 4px solid #1e7e58;
-        }
-        .doc-header h1 {
-            font-size: 1.55rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            margin: 0;
-        }
-        .doc-badge {
-            background-color: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            padding: 6px 14px;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-        .doc-body {
-            padding: 28px 32px;
-        }
-        .section-box {
-            border: 1px solid #dee2e6;
-            border-radius: 5px;
-            padding: 20px;
-            background-color: #fafbfc;
-            margin-bottom: 28px;
-        }
-        .section-title {
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: #144d36;
-            border-bottom: 2px solid #144d36;
-            padding-bottom: 6px;
-            margin-bottom: 16px;
-        }
-        .table-doc thead th {
-            background-color: #144d36;
-            color: #ffffff;
-            font-size: 0.82rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-color: #144d36;
-            padding: 10px 14px;
-        }
-        .table-doc tbody td {
-            vertical-align: middle;
-            padding: 12px 14px;
-            font-size: 0.95rem;
-            border-color: #dee2e6;
-        }
-        .btn-supertienda {
-            background-color: #144d36;
-            border-color: #144d36;
-            color: #ffffff;
-            font-weight: 600;
-            padding: 8px 22px;
-        }
-        .btn-supertienda:hover {
-            background-color: #0f3b29;
-            border-color: #0f3b29;
-            color: #ffffff;
-        }
-        .doc-footer {
-            background-color: #f8f9fa;
-            border-top: 1px solid #dee2e6;
-            padding: 14px 32px;
-            font-size: 0.82rem;
-            color: #6c757d;
-        }
-    </style>
 </head>
-<body>
-
-    <div class="document-sheet">
-        <!-- Encabezado tipo documento / factura -->
-        <div class="doc-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div>
-                <h1>SUPERTIENDA</h1>
-                <small class="text-white-50">Comentarios y Atención al Cliente</small>
-            </div>
-            <div class="d-flex flex-column align-items-md-end gap-2">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="doc-badge">Registro Público</span>
-                    <a href="{% url 'admin:index' %}" class="btn btn-light btn-sm fw-semibold" style="color: #144d36;">
-                        &larr; Volver al Admin
-                    </a>
-                </div>
-                <div class="small text-white-50">Total publicados: {{ comentarios|length }}</div>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'principal:inicio' %}">Supertienda</a>
+            <div class="navbar-nav ms-auto gap-2">
+                <a class="nav-link" href="{% url 'principal:inicio' %}">Inicio</a>
+                <a class="nav-link active" href="{% url 'principal:comentarios' %}">Comentarios</a>
+                <a class="nav-link" href="{% url 'principal:enviar_comentario' %}">Enviar comentario</a>
+                <a class="btn btn-outline-light btn-sm" href="{% url 'admin:index' %}">Sitio administrativo</a>
             </div>
         </div>
+    </nav>
 
-        <div class="doc-body">
-            <!-- Bloque de registro de nuevo comentario -->
-            <div class="section-box">
-                <div class="section-title">Nuevo Registro de Opinión</div>
-                <form method="post">
-                    {% csrf_token %}
-                    <div class="row g-3">
-                        <div class="col-md-5">
-                            <label for="id_autor" class="form-label fw-semibold small text-uppercase text-muted">Nombre del Cliente</label>
-                            <input type="text" class="form-control" id="id_autor" name="autor" placeholder="Ej. Allain Jose">
-                        </div>
-                        <div class="col-md-7">
-                            <label for="id_mensaje" class="form-label fw-semibold small text-uppercase text-muted">Detalle del Comentario</label>
-                            <textarea class="form-control" id="id_mensaje" name="mensaje" rows="2" placeholder="Escribe aquí tu comentario sobre el servicio o productos..." required></textarea>
-                        </div>
-                        <div class="col-12 text-end">
-                            <button type="submit" class="btn btn-supertienda">Registrar Comentario</button>
+    <main class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">Comentarios recibidos</h1>
+            <a class="btn btn-primary" href="{% url 'principal:enviar_comentario' %}">Escribir un comentario</a>
+        </div>
+
+        {% if comentarios %}
+            <div class="row g-3">
+                {% for c in comentarios %}
+                    <div class="col-md-6">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-body">
+                                <h2 class="h6 card-title fw-bold mb-2">{{ c.autor }}</h2>
+                                <p class="card-text text-secondary mb-0">{{ c.mensaje }}</p>
+                            </div>
                         </div>
                     </div>
-                </form>
+                {% endfor %}
             </div>
-
-            <!-- Tabla tipo detalle de factura con los comentarios -->
-            <div class="section-title">Historial de Comentarios Positivos</div>
-            <div class="table-responsive">
-                <table class="table table-bordered table-hover table-doc mb-0">
-                    <thead>
-                        <tr>
-                            <th style="width: 7%;">#</th>
-                            <th style="width: 23%;">Cliente</th>
-                            <th style="width: 48%;">Comentario</th>
-                            <th style="width: 22%;">Fecha de Registro</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for comentario in comentarios %}
-                        <tr>
-                            <td class="text-center fw-semibold text-muted">{{ forloop.counter }}</td>
-                            <td class="fw-semibold">{{ comentario.autor }}</td>
-                            <td>{{ comentario.mensaje }}</td>
-                            <td class="small text-muted">{{ comentario.creado_en|date:"d/m/Y H:i" }}</td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="4" class="text-center text-muted py-4">
-                                Aún no hay comentarios positivos registrados en el sistema.
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Pie de documento -->
-        <div class="doc-footer d-flex justify-content-between align-items-center">
-            <span>Supertienda &bull; Gestión Comercial</span>
-            <span>Este documento se generó automáticamente</span>
-        </div>
-    </div>
-
+        {% else %}
+            <div class="alert alert-info">Aún no hay comentarios publicados.</div>
+        {% endif %}
+    </main>
 </body>
 </html>

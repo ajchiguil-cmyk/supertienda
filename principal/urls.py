@@ -4,5 +4,7 @@ from . import views
 app_name = "principal"
 
 urlpatterns = [
-    path("", views.comentarios_view, name="comentarios"),
+    path("", views.inicio_view, name="inicio"),
+    path("comentarios/", views.comentarios_view, name="comentarios"),
+    path("comentarios/nuevo/", views.enviar_comentario_view, name="enviar_comentario"),
 ]
