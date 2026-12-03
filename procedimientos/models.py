@@ -30,7 +30,8 @@ class Venta(models.Model):
         return sum((detalle.subtotal for detalle in self.detalles.all()), Decimal("0.00"))
 
     def __str__(self):
-        return f"Venta #{self.id} - {self.fecha_hora:%Y-%m-%d %H:%M}"
+        fecha = self.fecha_hora.strftime("%Y-%m-%d %H:%M") if self.fecha_hora else "Borrador"
+        return f"Venta #{self.id or 'Nuevo'} - {fecha}"
 
 
 class DetalleVenta(models.Model):
@@ -92,4 +93,5 @@ class DetalleVenta(models.Model):
         return Decimal("0.00")
 
     def __str__(self):
-        return f"{self.producto.nombre} x{self.cantidad} (Venta #{self.venta_id})"
+        prod = self.producto.nombre if self.producto_id else "Sin producto"
+        return f"{prod} x{self.cantidad} (Venta #{self.venta_id or 'Nueva'})"

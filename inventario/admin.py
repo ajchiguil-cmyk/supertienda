@@ -10,17 +10,29 @@ class ProductoAdmin(admin.ModelAdmin):
         "nombre",
         "marca",
         "presentacion",
-        "costo_compra",
-        "precio_venta",
+        "mostrar_costo_compra",
+        "mostrar_precio_venta",
         "activo",
         "vista_previa_imagen",
     )
     list_filter = ("activo", "marca")
     search_fields = ("codigo", "nombre", "marca", "presentacion")
-    list_editable = ("precio_venta", "activo")
+    list_editable = ("activo",)
     readonly_fields = ("vista_previa_imagen",)
     ordering = ("codigo",)
-    
+
+    @admin.display(description="Costo de compra", ordering="costo_compra")
+    def mostrar_costo_compra(self, obj):
+        if obj.costo_compra is None:
+            return "Q 0.00"
+        return f"Q {obj.costo_compra:,.2f}"
+
+    @admin.display(description="Precio de venta", ordering="precio_venta")
+    def mostrar_precio_venta(self, obj):
+        if obj.precio_venta is None:
+            return "Q 0.00"
+        return f"Q {obj.precio_venta:,.2f}"
+
     @admin.display(description="Imagen")
     def vista_previa_imagen(self, obj):
         if obj.imagen:

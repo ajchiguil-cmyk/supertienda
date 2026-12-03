@@ -1,8 +1,8 @@
 from django.contrib import admin
 from django.urls import reverse
 from django.utils.html import format_html
-from .models import DetalleVenta, Venta
 from django.utils.timezone import localtime
+from .models import DetalleVenta, Venta
 
 
 class DetalleVentaInline(admin.TabularInline):
@@ -13,7 +13,9 @@ class DetalleVentaInline(admin.TabularInline):
 
     @admin.display(description="Subtotal")
     def mostrar_subtotal(self, obj):
-        return f"Q {obj.subtotal:.2f}"
+        if not obj or not obj.pk:
+            return "Q 0.00"
+        return f"Q {obj.subtotal:,.2f}"
 
 
 @admin.register(Venta)
@@ -47,9 +49,15 @@ class VentaAdmin(admin.ModelAdmin):
             return ""
         return localtime(obj.fecha_hora).strftime("%d/%m/%y %H:%M")
 
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        return qs.select_related("cliente", "vendedor").prefetch_related("detalles__producto")
+
     @admin.display(description="Total")
     def mostrar_total(self, obj):
-        return f"Q {obj.total:.2f}"
+        if not obj or not obj.pk:
+            return "Q 0.00"
+        return f"Q {obj.total:,.2f}"
 
     @admin.display(description="Acciones")
     def boton_facturar(self, obj):
@@ -66,7 +74,14 @@ class VentaAdmin(admin.ModelAdmin):
 
 @admin.register(DetalleVenta)
 class DetalleVentaAdmin(admin.ModelAdmin):
-    list_display = ("id", "venta", "producto", "cantidad", "precio_actual", "mostrar_subtotal")
+    list_display = (
+        "id",
+        "venta",
+        "producto",
+        "cantidad",
+        "mostrar_precio_actual",
+        "mostrar_subtotal",
+    )
     list_filter = ("producto",)
     search_fields = (
         "venta__id",
@@ -77,6 +92,18 @@ class DetalleVentaAdmin(admin.ModelAdmin):
     readonly_fields = ("mostrar_subtotal",)
     ordering = ("-id",)
 
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        return qs.select_related("venta", "producto")
+
+    @admin.display(description="Precio actual", ordering="precio_actual")
+    def mostrar_precio_actual(self, obj):
+        if obj.precio_actual is None:
+            return "Q 0.00"
+        return f"Q {obj.precio_actual:,.2f}"
+
     @admin.display(description="Subtotal")
     def mostrar_subtotal(self, obj):
-        return f"Q {obj.subtotal:.2f}"
+        if not obj or not obj.pk:
+            return "Q 0.00"
+        return f"Q {obj.subtotal:,.2f}"
