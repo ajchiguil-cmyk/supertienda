@@ -106,9 +106,14 @@
                 <h1>SUPERTIENDA</h1>
                 <small class="text-white-50">Comentarios y Atención al Cliente</small>
             </div>
-            <div class="text-md-end">
-                <span class="doc-badge">Registro Público</span>
-                <div class="mt-1 small text-white-50">Total publicados: {{ comentarios|length }}</div>
+            <div class="d-flex flex-column align-items-md-end gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="doc-badge">Registro Público</span>
+                    <a href="{% url 'admin:index' %}" class="btn btn-light btn-sm fw-semibold" style="color: #144d36;">
+                        &larr; Volver al Admin
+                    </a>
+                </div>
+                <div class="small text-white-50">Total publicados: {{ comentarios|length }}</div>
             </div>
         </div>
 
