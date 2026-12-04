@@ -127,7 +127,23 @@
             color: var(--st-blue);
             font-size: 0.95rem;
             font-weight: 700;
-            margin-bottom: 6px;
+            margin-bottom: 0;
+        }
+
+        .st-stars {
+            color: #f59e0b;
+            letter-spacing: 1px;
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .st-stars .st-star-off {
+            color: #cbd5e1;
+        }
+
+        .st-comment-date {
+            color: var(--st-muted);
+            font-size: 0.82rem;
         }
 
         .st-footer {
@@ -175,7 +191,17 @@
                     <div class="d-flex flex-column gap-3">
                         {% for c in comentarios %}
                             <div class="st-comment-card">
-                                <h2 class="st-comment-author">{{ c.autor }}</h2>
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h2 class="st-comment-author">{{ c.autor }}</h2>
+                                        <span class="st-stars" aria-label="{{ c.calificacion }} de 5 estrellas">
+                                            {% for _ in "12345" %}
+                                                {% if forloop.counter <= c.calificacion %}★{% else %}<span class="st-star-off">★</span>{% endif %}
+                                            {% endfor %}
+                                        </span>
+                                    </div>
+                                    <span class="st-comment-date">{{ c.creado_en|date:"d/m/Y H:i" }}</span>
+                                </div>
                                 <p class="mb-0">{{ c.mensaje }}</p>
                             </div>
                         {% endfor %}
